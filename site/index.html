@@ -6,7 +6,7 @@
   <title>India Market Cycle Tracker</title>
   <meta name="description" content="Nifty index valuation cycles: price, PE, PB, dividend yield and ROE history with valuation-zone screener.">
   <link rel="stylesheet" href="./styles.css">
-  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8"></script>
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8" defer></script>
 </head>
 <body>
   <header class="site-header">
@@ -87,6 +87,6 @@
     <p>Data exported from niftyindices.com by the standalone <code>market-cycle</code> engine; this page is a zero-backend static site fetching <code>./data/*.json</code>. ROE is derived as PB/PE&times;100.</p>
   </footer>
 
-  <script src="./app.js"></script>
+  <script src="./app.js" defer></script>
 </body>
 </html>

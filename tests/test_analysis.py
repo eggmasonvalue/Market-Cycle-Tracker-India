@@ -1,7 +1,7 @@
 """Pure-logic tests using real captured live row shapes.
 
 Provenance: https://www.niftyindices.com/BackPage/* responses captured
-2026-12-10 (NIFTY 50, see scratch audit A.3): total-return rows carry
+2026-12-10 (NIFTY 50): total-return rows carry
 ``Date``/``TotalReturnsIndex`` descending; PE/PB rows carry
 ``DATE``/``pe``/``pb``/``divYield``; historical rows carry
 ``HistoricalDate``/``CLOSE``.

@@ -26,8 +26,7 @@ DATE_FMT_API = "%d-%b-%Y"
 METRICS = ("close", "pe", "pb", "div_yield", "roe")
 
 # Curated export universe: (index name as returned by the indices endpoint, segment).
-# Every entry was probed live (2026-12-10) to return non-empty total-return and
-# PE/PB rows; NIFTY POWER was excluded because its PE/PB series is sparse.
+# Each entry returns non-empty total-return and PE/PB rows (probed live, 2026-12-10).
 CURATED_INDICES: tuple[tuple[str, str], ...] = (
     ("NIFTY 50", "Broad Market Indices"),
     ("NIFTY NEXT 50", "Broad Market Indices"),

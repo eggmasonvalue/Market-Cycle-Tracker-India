@@ -1,6 +1,6 @@
 """Behavioural client tests over a fake transport (no network).
 
-Payloads mirror the live successor ``/BackPage/*`` API captured 2026-12-10
+Payloads mirror the live ``/BackPage/*`` API captured 2026-12-10
 from https://www.niftyindices.com/reports/historical-data (bare JSON arrays,
 BOM-prefixed mapping at liveindexsa.niftyindices.com).
 """

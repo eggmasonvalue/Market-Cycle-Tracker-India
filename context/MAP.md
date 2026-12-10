@@ -4,8 +4,8 @@
 
 Standalone engine: fetch Nifty index history from `niftyindices.com`,
 normalize and derive valuation metrics, export versioned JSON, and serve
-a zero-backend static dashboard from GitHub Pages. No Streamlit, no
-server process, and no dependency on any sibling Indian Markets repo.
+a zero-backend static dashboard from GitHub Pages, with no dependency on
+any sibling Indian Markets repo.
 
 ```mermaid
 graph TD
@@ -49,7 +49,7 @@ graph TD
 
 Series payloads send `{"cinfo": "<json string with name/startDate/endDate/
 indexName>"}` with dates as `%d-%b-%Y`. Responses are bare JSON arrays
-(array mislabelled `text/html` upstream); legacy `{"d": ...}` wrapping is
+(array mislabelled `text/html` upstream); `{"d": ...}` wrapping is
 also unwrapped. HTML bodies, non-JSON bodies, non-200 statuses, and error
 objects raise `NiftyIndicesError`.
 

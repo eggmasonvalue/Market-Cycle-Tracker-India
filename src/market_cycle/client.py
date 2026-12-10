@@ -12,13 +12,12 @@ from urllib3.util import Retry
 from market_cycle.analysis import validate_date_range
 from market_cycle.constants import (
     BASE_URL,
-    ENDPOINT_HISTORICAL_TABLE,
     ENDPOINT_INDICES,
-    ENDPOINT_PE_PB,
     ENDPOINT_SUBINDEX_TYPES,
     ENDPOINT_TOTAL_RETURN,
     GROUP_HISTORICAL,
     GROUP_PE_PB,
+    GROUP_TO_ENDPOINT,
     GROUP_TOTAL_RETURN,
     MAPPING_URL,
 )
@@ -203,11 +202,11 @@ class NiftyIndicesClient:
         return [
             str(item["indextype"])
             for item in self.fetch_subindex_types(index_group)
-            if item.get("indextype")
+            if isinstance(item, dict) and item.get("indextype")
         ]
 
     def fetch_indices(self, subindex_type: str, index_group: str) -> list[dict[str, Any]]:
-        """Indices for a subindex type; the site sends this route form-encoded."""
+        """Indices for a subindex type; this route is form-encoded."""
         result = self._post(
             ENDPOINT_INDICES,
             form_data={"cinfo[indextype]": subindex_type, "cinfo[indexgroup]": index_group},
@@ -218,7 +217,7 @@ class NiftyIndicesClient:
         return [
             str(item["indextype"])
             for item in self.fetch_indices(subindex_type, index_group)
-            if item.get("indextype")
+            if isinstance(item, dict) and item.get("indextype")
         ]
 
     # -- series endpoints -----------------------------------------------------
@@ -232,12 +231,7 @@ class NiftyIndicesClient:
     ) -> list[dict[str, Any]]:
         """Raw rows for one index/group; name is mapped to its trading name."""
         validate_date_range(start_date, end_date)
-        if index_group == GROUP_HISTORICAL:
-            endpoint = ENDPOINT_HISTORICAL_TABLE
-        elif index_group == GROUP_PE_PB:
-            endpoint = ENDPOINT_PE_PB
-        else:
-            endpoint = ENDPOINT_TOTAL_RETURN
+        endpoint = GROUP_TO_ENDPOINT.get(index_group, ENDPOINT_TOTAL_RETURN)
 
         trading_name = self.resolve_trading_name(index_name)
         cinfo = json.dumps(

@@ -20,6 +20,7 @@ const METRIC_COLORS = {
 let screener = null;
 let manifest = null;
 let currentDetail = null;
+let detailRequest = 0;
 let sortState = { key: null, direction: 1 };
 
 function el(id) {
@@ -38,6 +39,14 @@ function showError(message) {
   const banner = el("error-banner");
   banner.textContent = message;
   banner.hidden = false;
+}
+
+function plotlyReady() {
+  if (typeof Plotly === "undefined") {
+    showError("Plotly failed to load from CDN; charts unavailable.");
+    return false;
+  }
+  return true;
 }
 
 async function fetchJson(path) {
@@ -86,7 +95,7 @@ function renderLatestCards(detail) {
 
     const value = document.createElement("div");
     value.className = "card-value";
-    value.textContent = fmt(stats.latest, metric === "close" ? 2 : 2);
+    value.textContent = fmt(stats.latest);
 
     const sub = document.createElement("div");
     sub.className = "card-sub";
@@ -134,6 +143,7 @@ function renderStatsTable(detail) {
 }
 
 function renderPriceChart(detail) {
+  if (!plotlyReady()) return;
   const dates = detail.rows.map((row) => row.date);
   const traces = [];
   const layout = {
@@ -178,6 +188,7 @@ function renderPriceChart(detail) {
 }
 
 function renderPeChart(detail) {
+  if (!plotlyReady()) return;
   const subset = rowsFor(detail, "pe");
   const traces = [{
     x: subset.map((row) => row.date),
@@ -243,6 +254,7 @@ function renderZoneDistribution() {
 }
 
 function renderScatter() {
+  if (!plotlyReady()) return;
   const points = screener.indices.filter(
     (row) => row.pe_latest !== null && row.roe_latest !== null,
   );
@@ -288,7 +300,13 @@ function compareRows(a, b, key) {
 function renderScreenerTable() {
   const rows = [...screener.indices];
   if (sortState.key) {
-    rows.sort((a, b) => sortState.direction * compareRows(a, b, sortState.key));
+    rows.sort((a, b) => {
+      const av = a[sortState.key];
+      const bv = b[sortState.key];
+      if (av === null || av === undefined) return bv === null || bv === undefined ? 0 : 1;
+      if (bv === null || bv === undefined) return -1;
+      return sortState.direction * compareRows(a, b, sortState.key);
+    });
   }
   const tbody = el("screener-table").querySelector("tbody");
   tbody.textContent = "";
@@ -348,11 +366,14 @@ function downloadCsv() {
   link.href = url;
   link.download = "market-cycle-screener.csv";
   link.click();
-  URL.revokeObjectURL(url);
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
 }
 
 async function loadDetail(slug) {
-  currentDetail = await fetchJson(`./data/indices/${slug}.json`);
+  const request = ++detailRequest;
+  const detail = await fetchJson(`./data/indices/${slug}.json`);
+  if (request !== detailRequest) return;
+  currentDetail = detail;
   renderLatestCards(currentDetail);
   renderStatsTable(currentDetail);
   renderPriceChart(currentDetail);

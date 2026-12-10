@@ -21,7 +21,8 @@ python3 -m http.server --directory site 8000
 - Python >=3.12; line length 100; ruff `E,F,I,UP,B`.
 - Floored deps only (`>=`); never commit `uv.lock`, `.venv/`, caches,
   `*.pyc`, or generated `site/data/`.
-- No sibling-repo imports; no Streamlit/Plotly-Python in the engine.
+- No sibling-repo imports; engine imports only declared `pyproject.toml`
+  dependencies.
 - Raise `NiftyIndicesError`/`ExportError` on upstream failure; never
   return silent `[]`, `{}`, or `None` for a failed fetch.
 - `calculate_stats`: `z_score` = (latest-mean)/std (ddof=1);
@@ -43,4 +44,4 @@ python3 -m http.server --directory site 8000
 
 - Five-file layout: `AGENTS.md`, `README.md`, `context/MAP.md`,
   `context/DECISIONS.md`, `context/CONVENTIONS.md`.
-- No `CHANGELOG`; git history is the changelog.
+- No `CHANGELOG` file.

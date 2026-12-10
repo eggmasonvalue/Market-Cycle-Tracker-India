@@ -17,8 +17,7 @@ superseded entries stay for history.
 
 ## 2026-12-10 — Replace Streamlit with decoupled export + static Pages site
 
-- Status: accepted; supersedes the legacy Streamlit Cloud deployment
-  (`app.py` + `requirements.txt`, removed).
+- Status: accepted.
 - Context: Streamlit tied data access to a stateful server process and UI
   code; the valuable asset is the dataset, not the widget tree.
 - Decision: a `market-cycle` CLI exports versioned JSON artifacts
@@ -28,12 +27,11 @@ superseded entries stay for history.
   weekly workflow builds data into the Pages artifact instead of
   committing refreshed JSON.
 
-## 2026-12-10 — Successor `/BackPage/*` routes and response handling
+## 2026-12-10 — `/BackPage/*` routes and response handling
 
 - Status: accepted.
-- Context: the old `/Backpage.aspx/*` page methods redirect to HTML, the
-  old mapping host no longer resolves, and successor responses are bare
-  JSON arrays (probed live 2026-12-10).
+- Context: `/Backpage.aspx/*` page methods redirect to HTML, and
+  `/BackPage/*` responses are bare JSON arrays (probed live 2026-12-10).
 - Decision: use `/BackPage/<method>` routes; mapping from
   `liveindexsa.niftyindices.com` decoded as `utf-8-sig` (BOM) and cached
   per client instance; indices route form-encoded with
@@ -81,10 +79,3 @@ superseded entries stay for history.
   shapes; live probes (`tests/test_contract_live.py`) never skip.
 - Consequences: dependency drift is visible in CI logs (`uv pip list`)
   rather than frozen in a lockfile.
-
-## 2026-02-24 — Streamlit Cloud deployment (superseded)
-
-- Status: superseded by "Replace Streamlit with decoupled export +
-  static Pages site" (2026-12-10).
-- Historical decision: deploy via Streamlit Cloud using a root
-  `requirements.txt` and `streamlit run app.py`.

@@ -1,4 +1,4 @@
-"""Live upstream contract probes for the successor ``/BackPage/*`` API.
+"""Live upstream contract probes for the ``/BackPage/*`` API.
 
 Opt-in only (``pytest -m api``); deselected by default via addopts. These
 tests fail loudly on any transport, status, shape, or emptiness problem --
