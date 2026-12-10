@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>India Market Cycle Tracker</title>
+  <meta name="description" content="Nifty index valuation cycles: price, PE, PB, dividend yield and ROE history with valuation-zone screener.">
+  <link rel="stylesheet" href="./styles.css">
+  <script src="https://cdn.plot.ly/plotly-2.35.2.min.js" charset="utf-8" defer></script>
+</head>
+<body>
+  <header class="site-header">
+    <div>
+      <h1>India Market Cycle Tracker</h1>
+      <p class="subtitle">Nifty valuation cycles &mdash; price vs P/E, P/B, dividend yield and ROE (PB/PE&times;100)</p>
+    </div>
+    <p id="last-refreshed" class="last-refreshed">Last refreshed: &hellip;</p>
+  </header>
+
+  <div id="error-banner" class="banner banner-error" role="alert" hidden></div>
+  <div id="stale-banner" class="banner banner-warning" role="alert" hidden></div>
+
+  <main>
+    <section aria-labelledby="deep-dive-heading">
+      <h2 id="deep-dive-heading">Single-index deep dive</h2>
+      <div class="controls">
+        <label for="index-select">Index
+          <select id="index-select"></select>
+        </label>
+        <fieldset class="toggles">
+          <legend>Overlays</legend>
+          <label><input type="checkbox" id="toggle-close" checked> Price</label>
+          <label><input type="checkbox" id="toggle-pe" checked> P/E</label>
+          <label><input type="checkbox" id="toggle-pb"> P/B</label>
+          <label><input type="checkbox" id="toggle-div_yield"> Div yield</label>
+          <label><input type="checkbox" id="toggle-roe"> ROE</label>
+          <label><input type="checkbox" id="toggle-bands" checked> PE valuation bands</label>
+        </fieldset>
+      </div>
+      <div id="latest-cards" class="cards"></div>
+      <div id="price-chart" class="chart"></div>
+      <div id="pe-chart" class="chart"></div>
+      <h3>Percentile stats &amp; valuation zones</h3>
+      <div class="table-wrap">
+        <table id="stats-table">
+          <thead>
+            <tr>
+              <th>Metric</th><th>Latest</th><th>Latest date</th><th>Median</th><th>Mean</th>
+              <th>Std</th><th>MAD</th><th>Percentile</th><th>Zone</th><th>z-score</th><th>Robust z</th><th>n</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="screener-heading">
+      <h2 id="screener-heading">Market-wide screener</h2>
+      <div id="zone-distribution" class="cards"></div>
+      <div id="scatter-chart" class="chart"></div>
+      <div class="controls">
+        <button id="csv-download" type="button">Download screener CSV</button>
+      </div>
+      <div class="table-wrap">
+        <table id="screener-table">
+          <thead>
+            <tr>
+              <th data-sort="name">Index</th>
+              <th data-sort="segment">Segment</th>
+              <th data-sort="pe_latest">PE</th>
+              <th data-sort="pe_percentile">PE pct</th>
+              <th data-sort="pe_zone">PE zone</th>
+              <th data-sort="pb_latest">PB</th>
+              <th data-sort="div_yield_latest">Div yield %</th>
+              <th data-sort="roe_latest">ROE %</th>
+              <th data-sort="latest_date">Latest date</th>
+            </tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="hint">Click a column header to sort. Zones: PE/PB percentile &lt;20 Undervalued, &gt;80 Overvalued, otherwise Fairly valued; dividend yield and ROE use Low/Average/High percentile bands.</p>
+    </section>
+  </main>
+
+  <footer>
+    <p>Data exported from niftyindices.com by the standalone <code>market-cycle</code> engine; this page is a zero-backend static site fetching <code>./data/*.json</code>. ROE is derived as PB/PE&times;100.</p>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

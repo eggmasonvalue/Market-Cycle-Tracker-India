@@ -1,4 +1,12 @@
 __pycache__/
 *.pyc
-tests/__pycache__/
+.pytest_cache/
+.ruff_cache/
+.venv/
+uv.lock
+*.db
 .DS_Store
+.pi/
+.coverage
+htmlcov/
+site/data/

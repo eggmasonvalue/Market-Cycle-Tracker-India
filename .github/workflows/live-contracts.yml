@@ -1,0 +1,28 @@
+name: Live contracts
+
+on:
+  schedule:
+    # Monday 05:30 UTC = 11:00 IST (staggered from the weekly data refresh).
+    - cron: "30 5 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: live-contracts
+  cancel-in-progress: true
+
+jobs:
+  live-contracts:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v5
+      - name: Install dependencies
+        run: |
+          uv sync
+          uv pip list
+      - name: Probe live niftyindices.com contracts
+        run: uv run pytest -m api -q
